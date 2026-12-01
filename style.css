@@ -1,0 +1,102 @@
+
+@font-face {
+  font-family: "InterVariable";
+  src: url("InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #174b99;
+  background-image: url("kokolka1.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+#container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 0 0 55px;
+
+  font-family: "InterVariable", Arial, sans-serif;
+  font-size: 40px;
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
+}
+
+.letter {
+  display: inline-block;
+  position: relative;
+  margin: 0 0.015em;
+  padding: 0;
+  vertical-align: baseline;
+  transform-origin: center;
+  cursor: crosshair;
+
+  transition:
+    color 0.3s ease,
+    opacity 0.8s ease;
+}
+
+.letter.erased {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#info {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+
+  font-family: "InterVariable", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  color: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#info span:first-child {
+  text-align: left;
+}
+
+#info span:nth-child(2) {
+  text-align: center;
+}
+
+#info span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  #info {
+    font-size: 9px;
+    gap: 6px;
+  }
+}
